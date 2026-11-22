@@ -34,10 +34,10 @@ const SERVICE_RECIPIENTS = {
 const TURNSTILE_SECRET_KEY = process.env.TURNSTILE_SECRET_KEY || '';
 
 const PUBLIC_DIR = path.resolve(__dirname, 'public');
-const MAX_BODY_BYTES = 8 * 1024 * 1024; 
-const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; 
-const RATE_LIMIT_MAX = 10; 
-const MAX_QUOTE_PRODUCTS = 10; 
+const MAX_BODY_BYTES = 8 * 1024 * 1024;
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const RATE_LIMIT_MAX = 10;
+const MAX_QUOTE_PRODUCTS = 10;
 const TRUST_PROXY = String(process.env.TRUST_PROXY || '').toLowerCase() === 'true';
 
 const ALLOWED_ORIGINS = String(process.env.ALLOWED_ORIGINS || '')
@@ -91,23 +91,25 @@ const TREATMENT_OPTIONS = new Set([
 ]);
 
 const PRODUCTS_MAP = new Map([
-  ['mattn', { id: 'mattn', code: 'MATTN', name: 'MATTN — Matt Film' }],
-  ['matts', { id: 'matts', code: 'MATTS', name: 'MATTS — Matt Film' }],
-  ['nlc',   { id: 'nlc',   code: 'NLC',   name: 'NLC — Label Clear Film' }],
-  ['nlv',   { id: 'nlv',   code: 'NLV',   name: 'NLV — Label White Voided Film' }],
-  ['nnc',   { id: 'nnc',   code: 'NNC',   name: 'NNC — Clear Non-Sealable' }],
-  ['nrc',   { id: 'nrc',   code: 'NRC',   name: 'NRC — Clear Release Film' }],
-  ['nsc',   { id: 'nsc',   code: 'NSC',   name: 'NSC — Transparent Clear Heat Sealable' }],
-  ['nsh',   { id: 'nsh',   code: 'NSH',   name: 'NSH — Clear Heat Sealable' }],
-  ['nsmm',  { id: 'nsmm',  code: 'NSMM',  name: 'NSMM — Metallized Sealable Film' }],
-  ['nsp',   { id: 'nsp',   code: 'NSP',   name: 'NSP — White Pearlized Sealable Film' }],
-  ['nsw',   { id: 'nsw',   code: 'NSW',   name: 'NSW — Solid White Sealable' }],
-  ['nvmm',  { id: 'nvmm',  code: 'NVMM',  name: 'NVMM — Metalized White Voided Film' }]
+  ['mattn', { id: 'mattn', code: 'MATTN', name: 'MATTN — Matt Non Sealable Film' }],
+  ['mattr', { id: 'mattr', code: 'MATTR', name: 'MATTR — Matt Release Film' }],
+  ['matts', { id: 'matts', code: 'MATTS', name: 'MATTS — Matt Sealable Film' }],
+  ['nlc', { id: 'nlc', code: 'NLC', name: 'NLC — Label Clear Film' }],
+  ['nlv', { id: 'nlv', code: 'NLV', name: 'NLV — Label White Voided Film' }],
+  ['nnc', { id: 'nnc', code: 'NNC', name: 'NNC — Clear Non-Sealable Film' }],
+  ['nrc', { id: 'nrc', code: 'NRC', name: 'NRC — Clear Release Film' }],
+  ['nsc', { id: 'nsc', code: 'NSC', name: 'NSC — Transparent Clear Heat Sealable Film' }],
+  ['nsh', { id: 'nsh', code: 'NSH', name: 'NSH — Clear Heat Sealable Film' }],
+  ['nsmm', { id: 'nsmm', code: 'NSMM', name: 'NSMM — Metallized Sealable Film' }],
+  ['nsp', { id: 'nsp', code: 'NSP', name: 'NSP — White Pearlized Sealable Film' }],
+  ['nsw', { id: 'nsw', code: 'NSW', name: 'NSW — Solid White Sealable Film' }],
+  ['nvmm', { id: 'nvmm', code: 'NVMM', name: 'NVMM — Metalized White Voided Film' }]
 ]);
 
 const ALLOWED_TDS = {
   'MATTN': 'MATTN.pdf',
   'MATTS': 'MATTS.pdf',
+  'MATTR': 'MATTR.pdf',
   'NLC': 'NLC.pdf',
   'NLV': 'NLV.pdf',
   'NNC': 'NNC.pdf',
@@ -117,13 +119,13 @@ const ALLOWED_TDS = {
   'NSMM': 'NSMM.pdf',
   'NSP': 'NSP.pdf',
   'NSW': 'NSW.pdf',
-  'NVMM': 'NVMM.pdf',
-  'ALL': 'NODA_PLAST_General_TDS.pdf'
+  'NVMM': 'NVMM.pdf'
 };
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT || 587),
+  port: Number(process.env.SMTP_PORT ||
+    587),
   secure: String(process.env.SMTP_SECURE || '').toLowerCase() === 'true',
   auth: {
     user: process.env.SMTP_USER,
@@ -134,7 +136,7 @@ const transporter = nodemailer.createTransport({
 function cleanSingleLine(value, maxLength) {
   if (typeof value !== 'string') return '';
   return value
-    .replace(/[\r\n\u0000-\u001F\u007F]/g, '') 
+    .replace(/[\r\n\u0000-\u001F\u007F]/g, '')
     .trim()
     .slice(0, maxLength);
 }
@@ -142,7 +144,7 @@ function cleanSingleLine(value, maxLength) {
 function cleanMultiLine(value, maxLength) {
   if (typeof value !== 'string') return '';
   return value
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '') 
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
     .trim()
     .slice(0, maxLength);
 }
@@ -158,12 +160,12 @@ function escapeHtml(value) {
 
 function isValidEmail(email) {
   if (!email || typeof email !== 'string' || email.length > limits.email) return false;
- 
+
   return /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/.test(email);
 }
 
 function isValidWidth(width) {
-  if (!width) return true; 
+  if (!width) return true;
   const cleanW = String(width).replace(/mm/gi, '').trim();
   const num = Number(cleanW);
   return !isNaN(num) && num >= 400 && num <= 2000;
@@ -222,7 +224,7 @@ function isRateLimited(req) {
 }
 
 async function verifyTurnstileToken(token, remoteIp) {
-  if (!TURNSTILE_SECRET_KEY) return true; 
+  if (!TURNSTILE_SECRET_KEY) return true;
   if (!token || typeof token !== 'string') return false;
 
   try {
@@ -487,46 +489,46 @@ function validatePayload(input) {
     turnstileToken: input.cfTurnstileResponse || input.turnstileToken || ''
   };
   if (type === 'career') {
-      if (!data.name) {
-        return { ok: false, message: 'Name is required for career applications.' };
-      }
-
-      const attachment = input.attachment;
-      if (!attachment || typeof attachment !== 'object') {
-        return { ok: false, message: 'A CV attachment is required.' };
-      }
-
-      const filename = cleanSingleLine(attachment.filename, 200);
-      const mimeType = cleanSingleLine(attachment.mimeType, 100);
-      const content = typeof attachment.content === 'string' ? attachment.content : '';
-
-      if (!filename || !content) {
-        return { ok: false, message: 'The CV attachment is missing or empty.' };
-      }
-
-      if (content.length > 7 * 1024 * 1024) {
-        return { ok: false, message: 'The CV file is too large.' };
-      }
-
-      const allowedMimes = new Set([
-        'application/pdf',
-        'application/msword',
-        'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-      ]);
-
-      if (!allowedMimes.has(mimeType)) {
-        return { ok: false, message: 'Only PDF, DOC or DOCX files are accepted.' };
-      }
-
-      data.position = cleanSingleLine(input.position, 120);
-      data.consent  = cleanSingleLine(input.consent, 10);
-      data.attachment = {
-        filename,
-        mimeType,
-        content
-      };
+    if (!data.name) {
+      return { ok: false, message: 'Name is required for career applications.' };
     }
-  
+
+    const attachment = input.attachment;
+    if (!attachment || typeof attachment !== 'object') {
+      return { ok: false, message: 'A CV attachment is required.' };
+    }
+
+    const filename = cleanSingleLine(attachment.filename, 200);
+    const mimeType = cleanSingleLine(attachment.mimeType, 100);
+    const content = typeof attachment.content === 'string' ? attachment.content : '';
+
+    if (!filename || !content) {
+      return { ok: false, message: 'The CV attachment is missing or empty.' };
+    }
+
+    if (content.length > 7 * 1024 * 1024) {
+      return { ok: false, message: 'The CV file is too large.' };
+    }
+
+    const allowedMimes = new Set([
+      'application/pdf',
+      'application/msword',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    ]);
+
+    if (!allowedMimes.has(mimeType)) {
+      return { ok: false, message: 'Only PDF, DOC or DOCX files are accepted.' };
+    }
+
+    data.position = cleanSingleLine(input.position, 120);
+    data.consent = cleanSingleLine(input.consent, 10);
+    data.attachment = {
+      filename,
+      mimeType,
+      content
+    };
+  }
+
 
   if (!isValidEmail(data.email)) {
     return { ok: false, message: 'Please provide a valid email address.' };
@@ -534,8 +536,8 @@ function validatePayload(input) {
 
   if (type === 'contact') {
     if (!data.name || !data.company || !data.email) {
-    return { ok: false, message: 'Name, company and email are required.' };
-  }
+      return { ok: false, message: 'Name, company and email are required.' };
+    }
     if (!data.message) {
       return { ok: false, message: 'A message is required for contact requests.' };
     }
@@ -577,7 +579,7 @@ function buildEmail(data) {
   let subject;
   let title;
   let rows = [];
-    if (data.type === 'career') {
+  if (data.type === 'career') {
     subject = `New CV Application — ${data.position || 'General application'}`;
     title = 'NEW CAREER APPLICATION';
     rows = [
@@ -706,7 +708,7 @@ async function handleSendEmail(req, res) {
         return sendJson(res, 400, { success: false, message: attCheck.message });
       }
       validation.data.attachment = attCheck;
-      recipient=MAIL_TO_HR;
+      recipient = MAIL_TO_HR;
     }
 
     if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS || !MAIL_FROM) {
@@ -718,7 +720,7 @@ async function handleSendEmail(req, res) {
     }
 
     const email = buildEmail(validation.data);
-    
+
 
     if (!recipient) {
       return sendJson(res, 400, {
@@ -836,7 +838,7 @@ function setSecurityHeaders(res) {
     "font-src 'self' https://fonts.gstatic.com; " +
     "img-src 'self' data:; " +
     "connect-src 'self'; " +
-    "frame-src 'self' https://www.google.com https://www.openstreetmap.org; " +
+    "frame-src 'self' https://maps.google.com " +
     "frame-ancestors 'none'; " +
     "form-action 'self';"
   );
@@ -854,8 +856,8 @@ const mimeTypes = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.pdf': 'application/pdf',
-  '.xml': 'application/xml; charset=utf-8',   
-  '.txt': 'text/plain; charset=utf-8',        
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
   '.ttf': 'font/ttf',
