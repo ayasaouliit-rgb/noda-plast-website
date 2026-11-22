@@ -838,7 +838,7 @@ function setSecurityHeaders(res) {
     "font-src 'self' https://fonts.gstatic.com; " +
     "img-src 'self' data:; " +
     "connect-src 'self'; " +
-    "frame-src 'self' https://maps.google.com " +
+    "frame-src 'self' https://www.google.com https://maps.google.com " +
     "frame-ancestors 'none'; " +
     "form-action 'self';"
   );
