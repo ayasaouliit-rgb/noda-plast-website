@@ -424,7 +424,7 @@ export const PRODUCTS = [
     shortName: 'Label White Voided Film',
     desc: 'White voided BOPP film designed for label applications requiring an opaque white appearance.',
     overview:
-      'NLV, is a coextruded BOPP film with a micro-voided core structure, developed as a lightweight substrate for label and packaging applications. The film combines a multilayer construction with a controlled surface structure to provide consistent performance during converting.',
+      'NLV, is a coextruded BOPP film White opaque voided core structure, developed as a lightweight substrate for label and wrap applications. The film combines a multilayer construction with a controlled surface to provide consistent performance during converting.',
     tags: [
       'White',
       'Voided',
@@ -437,7 +437,7 @@ export const PRODUCTS = [
       'High mechanical properties & stiffness.'
     ],
     applications: [
-      'Pressure-sensitive labels',
+      'General purpose labels',
       'Wrap-around labels',
       'Rotogravure & Flexo printing.'
     ],
@@ -634,9 +634,9 @@ export const PRODUCTS = [
       'Excellent web flatness without curling.'
     ],
     applications: [
-      'Rotogravure & Flexo Printing',
-      'Lamination',
-      'Flexible packaging'
+      'Textile packing',
+      'Non-food packing',
+      'Suitable for printing'
     ],
     thicknesses: ['20 MIC', '25 MIC', '30 MIC'],
     technicalSpecifications: {
@@ -644,7 +644,6 @@ export const PRODUCTS = [
         unitweight: "18.2",
         yield: "54.9",
         Treatment: "≥ 38",
-        opacity: "1.8",
         haze: "1.6",
         gloss: "95",
         cof: "≤ 0.30",
@@ -657,7 +656,6 @@ export const PRODUCTS = [
         unitweight: "22.7",
         yield: "44",
         Treatment: "≥ 38",
-        opacity: "2.2",
         haze: "1.7",
         gloss: "94",
         cof: "≤ 0.30",
@@ -666,8 +664,20 @@ export const PRODUCTS = [
         modulus: "2000 / 3800",
         thermalShrinkage: "≤ 5 / ≤ 3",
       },
+      "30 MIC": {
+        unitweight: "27.3",
+        yield: "36.6",
+        Treatment: "≥ 38",
+        haze: "1.8",
+        gloss: "94",
+        cof: "≤ 0.30",
+        tensileStrength: "160 / 290",
+        elongation: "180 / 60",
+        modulus: "2000 / 3800",
+        thermalShrinkage: "≤ 5 / ≤ 3",
+      },
     },
-    specificationSchema: ["thickness", "unitweight", "yield", "Treatment", "opacity", "haze", "gloss", "cof", "tensileStrength", "elongation", "modulus", "thermalShrinkage"],
+    specificationSchema: ["thickness", "unitweight", "yield", "Treatment", "haze", "gloss", "cof", "tensileStrength", "elongation", "modulus", "thermalShrinkage"],
     widthMin: 400,
     widthMax: 2000,
     treatments: [...TREATMENT_OPTIONS],
@@ -715,9 +725,9 @@ export const PRODUCTS = [
         unitweight: "18.2",
         yield: "55",
         Treatment: "≥ 38",
-        haze: "≤3.5",
-        gloss: "86",
-        cof: "≤ 0.50",
+        haze: "≤3",
+        gloss: "85",
+        cof: "≤ 0.50 / ≤ 0.28",
         tensileStrength: "150 / 290",
         elongation: "200 / 50",
         thermalShrinkage: "≤ 5 / ≤ 3",
@@ -727,9 +737,9 @@ export const PRODUCTS = [
         unitweight: "22.7",
         yield: "44",
         Treatment: "≥ 38",
-        haze: "≤3.5",
+        haze: "≤3",
         gloss: "85",
-        cof: "≤ 0.50",
+        cof: "≤ 0.50 / ≤ 0.28",
         tensileStrength: "140 / 290",
         elongation: "200 / 50",
         thermalShrinkage: "≤ 5 / ≤ 3",
@@ -741,7 +751,7 @@ export const PRODUCTS = [
         Treatment: "≥ 38",
         haze: "≤3.5",
         gloss: "82",
-        cof: "≤ 0.50",
+        cof: "≤ 0.50 / ≤ 0.28",
         tensileStrength: "140 / 290",
         elongation: "200 / 50",
         thermalShrinkage: "≤ 5 / ≤ 3",
@@ -753,7 +763,7 @@ export const PRODUCTS = [
         Treatment: "≥ 38",
         haze: "≤3.5",
         gloss: "82",
-        cof: "≤ 0.50",
+        cof: "≤ 0.50 / ≤ 0.28",
         tensileStrength: "140 / 290",
         elongation: "200 / 50",
         thermalShrinkage: "≤ 5 / ≤ 3",
@@ -941,7 +951,7 @@ export const PRODUCTS = [
     shortName: 'White Pearlized Sealable Film',
     desc: 'White pearlized BOPP film with heat-sealing capability and a distinctive pearlescent appearance.',
     overview:
-      'NSP, is a coextruded BOPP film specially designed for food packaging and lamination applications. It combines excellent opacity and whiteness with good dead-fold properties, high stiffness, and mechanical strength. The film also provides a wide sealing range and a glossy, high-quality surface, making it suitable for high-quality rotogravure and flexographic printing.',
+      'NSP is a coextruded BOPP Pearlized film designed for food packaging, film had good opacity, whiteness, mechanical properties, and dead-fold stability. NSP had also wide sealing range and glossy surface suitable for high-quality rotogravure and flexographic printing.',
     tags: [
       'White',
       'Pearlized',
@@ -994,7 +1004,7 @@ export const PRODUCTS = [
         Treatment: "≥ 38",
         whiteness: "90",
         opacity: "73",
-        gloss: "93",
+        gloss: "92",
         cof: "≤ 0.30",
         tensileStrength: "103 / 141",
         elongation: "140 / 32",
@@ -1007,7 +1017,7 @@ export const PRODUCTS = [
         Treatment: "≥ 38",
         whiteness: "92",
         opacity: "76",
-        gloss: "97",
+        gloss: "92",
         cof: "≤ 0.30",
         tensileStrength: "103 / 141",
         elongation: "140 / 32",
@@ -1037,7 +1047,7 @@ export const PRODUCTS = [
     shortName: 'Solid White Sealable (Milky)',
     desc: 'Solid white milky BOPP film with heat-sealing capability.',
     overview:
-      'NSW, is a solid white OPP film specially designed and formulated for food packaging applications (Biscuits & Cookies). White films protect products from UV light.',
+      'NSW is a solid white OPP film specially designed for food packaging applications (Biscuits & Cookies). White films protect products from UV light.',
     tags: [
       'Solid white',
       'Milky',
