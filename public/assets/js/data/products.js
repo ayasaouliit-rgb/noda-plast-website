@@ -455,6 +455,7 @@ export const PRODUCTS = [
         tensileStrength: "103 / 141",
         elongation: "140 / 32",
         modulus: "1080 / 2000",
+        thermalShrinkage: "≤ 5 / ≤ 3",
       },
       "47 MIC": {
         unitweight: "32",
@@ -468,13 +469,141 @@ export const PRODUCTS = [
         tensileStrength: "103 / 141",
         elongation: "140 / 32",
         modulus: "1080 / 2000",
+        thermalShrinkage: "≤ 5 / ≤ 3",
       },
     },
-    specificationSchema: ["thickness", "unitweight", "yield", "density", "Treatment", "whiteness", "opacity", "gloss", "cof", "tensileStrength", "elongation", "modulus"],
+    specificationSchema: ["thickness", "unitweight", "yield", "density", "Treatment", "whiteness", "opacity", "gloss", "cof", "tensileStrength", "elongation", "modulus", "thermalShrinkage"],
     widthMin: 400,
     widthMax: 2000,
     treatments: [...TREATMENT_OPTIONS],
     phCap: 'NLV white voided label film'
+  },
+  {
+    id: 'nec',
+    code: 'NEC',
+    img: 'clear-bopp-film-roll.png',
+    gallery: [
+      'clear-bopp-film-roll.png',
+      'layers/nec.png',
+      'nec/nec (1).png',
+      'nec/nec (2).png',
+      'nec/nec (3).png'
+    ],
+    category: 'Clear Films',
+    name: 'NEC — Transparent Early Seal BOPP Film',
+    shortName: 'Transparent Early Seal BOPP Film',
+    desc: 'Transparent BOPP film without heat-sealing functionality.',
+    overview:
+      'NEC is Coextruded BOPP film, early seal, suitable for food packaging and general use goods. NEC designed to be compatible with high-speed packaging m/c (VFFS & HFFS) and is performing high printing quality. NEC can accept any type of inks, also suitable for lamination with many other substances.',
+    tags: [
+      'Clear',
+      'Transparent',
+      'Sealable'
+    ],
+    feature: [
+      'Excellent transparency and gloss',
+      'Wide seal range and good seal strength',
+      'Excellent hot tack ',
+      'Excellent web flatness',
+      'High mechanical & optical properties and stiffness'
+    ],
+    applications: [
+      'Rotogravure & Flexo Printing',
+      'Lamination',
+      'Flexible packaging',
+      'food & non- food packaging.'
+    ],
+    thicknesses: ['15 MIC', '18 MIC', '20 MIC', '25 MIC', '30 MIC', '40 MIC'],
+    technicalSpecifications: {
+      "15 MIC": {
+        unitweight: "13.65",
+        yield: "73.26",
+        Treatment: "≥ 38",
+        haze: "≤2.5",
+        gloss: "82",
+        cof: "≤ 0.30",
+        tensileStrength: "150 / 290",
+        elongation: "200 / 50",
+        modulus: "2000/3800",
+        thermalShrinkage: "≤ 5 / ≤ 3",
+        sealStrength: ">2",
+        heatSealRange: "105-140",
+      },
+      "18 MIC": {
+        unitweight: "16.38",
+        yield: "61.05",
+        Treatment: "≥ 38",
+        haze: "≤2.5",
+        gloss: "82",
+        cof: "≤ 0.30",
+        tensileStrength: "150 / 250",
+        elongation: "200 / 50",
+        modulus: "2000/3800",
+        thermalShrinkage: "≤ 5 / ≤ 3",
+        sealStrength: ">2",
+        heatSealRange: "105-140",
+      },
+      "20 MIC": {
+        unitweight: "18.2",
+        yield: "55",
+        Treatment: "≥ 38",
+        haze: "≤2.5",
+        gloss: "82",
+        cof: "≤ 0.30",
+        tensileStrength: "150 / 290",
+        elongation: "200 / 50",
+        modulus: "2000/3800",
+        thermalShrinkage: "≤ 5 / ≤ 3",
+        sealStrength: ">2",
+        heatSealRange: "105-140",
+      },
+      "25 MIC": {
+        unitweight: "22.7",
+        yield: "44",
+        Treatment: "≥ 38",
+        haze: "≤3.5",
+        gloss: "82",
+        cof: "≤ 0.30",
+        tensileStrength: "140 / 290",
+        elongation: "200 / 50",
+        modulus: "2000/3800",
+        thermalShrinkage: "≤ 5 / ≤ 3",
+        sealStrength: ">2",
+        heatSealRange: "105-140",
+      },
+      "30 MIC": {
+        unitweight: "27.3",
+        yield: "36.6",
+        Treatment: "≥ 38",
+        haze: "≤3.5",
+        gloss: "82",
+        cof: "≤ 0.30",
+        tensileStrength: "140 / 290",
+        elongation: "200 / 50",
+        modulus: "2000/3800",
+        thermalShrinkage: "≤ 5 / ≤ 3",
+        sealStrength: ">2",
+        heatSealRange: "105-140",
+      },
+      "40 MIC": {
+        unitweight: "36.5",
+        yield: "27.4",
+        Treatment: "≥ 38",
+        haze: "≤3.5",
+        gloss: "82",
+        cof: "≤ 0.30",
+        tensileStrength: "140 / 290",
+        elongation: "180 / 40",
+        thermalShrinkage: "≤ 5 / ≤ 3",
+        sealStrength: ">2",
+        heatSealRange: "105-140",
+      },
+    },
+    specificationSchema: ["thickness", "unitweight", "yield", "Treatment", "haze", "gloss", "cof", "tensileStrength", "elongation", "modulus", "thermalShrinkage", "sealStrength", "heatSealRange"],
+    widthMin: 400,
+    widthMax: 2000,
+    treatments: [...TREATMENT_OPTIONS],
+    phCap: 'NRC clear release film'
   },
 
   {
@@ -1134,73 +1263,78 @@ export const PRODUCTS = [
     phCap: 'NSW solid white sealable film'
   },
 
-  /*  {
-      id: 'nvmm',
-      code: 'NVMM',
-      img: 'mtz-bopp-film-roll.png',
-      gallery: [
-        'mtz-bopp-film-roll.png',
-        'nvmm/nvmm (1).png',
-        'nvmm/nvmm (2).png',
-        'nvmm/nvmm (3).png'
-      ],
-      category: 'White Films, Metalized Films',
-      name: 'NVMM — Metalized White Voided Film',
-      shortName: 'Metalized White Voided Film',
-      desc: 'Metalized white voided BOPP film designed for applications requiring an opaque white appearance and lightweight structure.',
-      overview:
-        'NVMM is a metalized white voided BOPP film intended for applications requiring a white opaque appearance and voided structure.',
-      tags: [
-        'White',
-        'Voided',
-        'Opaque'
-      ],
-      applications: [
-        'Labels',
-        'Packaging',
-        'Specialty applications'
-      ],
-      thicknesses: ['35 MIC', '40 MIC', '45 MIC'],
-      technicalSpecifications: {
-        '35 MIC': {
-          unitweight: 'TBD',
-          yield: 'TBD',
-          haze: 'TBD',
-          gloss: 'TBD',
-          cof: 'TBD',
-          tensileStrength: 'TBD',
-          elongation: 'TBD',
-          thermalShrinkage: 'TBD',
-          heatSealRange: 'TBD'
-        },
-        '40 MIC': {
-          unitweight: 'TBD',
-          yield: 'TBD',
-          haze: 'TBD',
-          gloss: 'TBD',
-          cof: 'TBD',
-          tensileStrength: 'TBD',
-          elongation: 'TBD',
-          thermalShrinkage: 'TBD',
-          heatSealRange: 'TBD'
-        },
-        '45 MIC': {
-          unitweight: 'TBD',
-          yield: 'TBD',
-          haze: 'TBD',
-          gloss: 'TBD',
-          cof: 'TBD',
-          tensileStrength: 'TBD',
-          elongation: 'TBD',
-          thermalShrinkage: 'TBD',
-          heatSealRange: 'TBD'
-        },
+  {
+    id: 'nvmm',
+    code: 'NVMM',
+    img: 'mtz-bopp-film-roll.png',
+    gallery: [
+      'mtz-bopp-film-roll.png',
+      'layers/nvm.png',
+      'nvmm/nvmm (1).png',
+      'nvmm/nvmm (2).png',
+      'nvmm/nvmm (3).png'
+    ],
+    category: 'White Films, Metalized Films',
+    name: 'NVMM — Metalized White Voided Film',
+    shortName: 'Metalized White Voided Film',
+    desc: 'Metalized white voided BOPP film designed for applications requiring an opaque white appearance and lightweight structure.',
+    overview:
+      'NVM-M is coextruded white voided Metallized OPP film with micro-voided core structure, developed as light-weight substrate for packaging applications. NVM-M combines a multilayer construction to provide consistent performance during converting.',
+    tags: [
+      'White',
+      'Voided',
+      'Opaque',
+      'metallized'
+    ],
+    feature: [
+      ' Very good opacity and whiteness.',
+      'Excellent protection against UV & sun light.',
+      'Excellent Web flatness',
+      'High mechanical properties & stiffness.'
+    ],
+    applications: [
+      'Cold Seal Applications ',
+      'High-quality Metallized Surface.',
+      'General packaging.',
+      'Specialty applications'
+    ],
+    thicknesses: ['38 MIC', '47 MIC'],
+    technicalSpecifications: {
+      "38 MIC": {
+        unitweight: "23.6",
+        yield: "42.4",
+        density: "0.68",
+        Treatment: "≥ 38",
+        whiteness: "90",
+        opacity: "81",
+        gloss: "90",
+        cof: "≤ 0.30",
+        tensileStrength: "103 / 141",
+        elongation: "140 / 32",
+        modulus: "1080 / 2000",
+        thermalShrinkage: "≤ 5 / ≤ 3",
       },
-      widthMin: 400,
-      widthMax: 2000,
-      treatments: [...TREATMENT_OPTIONS],
-      phCap: 'NVMM metalized white voided film'
-    }*/
+      "47 MIC": {
+        unitweight: "32",
+        yield: "31.25",
+        density: "0.68",
+        Treatment: "≥ 38",
+        whiteness: "92",
+        opacity: "83",
+        gloss: "90",
+        cof: "≤ 0.30",
+        tensileStrength: "103 / 141",
+        elongation: "140 / 32",
+        modulus: "1080 / 2000",
+        thermalShrinkage: "≤ 5 / ≤ 3",
+      },
+    },
+    specificationSchema: ["thickness", "unitweight", "yield", "density", "Treatment", "whiteness", "opacity", "gloss", "cof", "tensileStrength", "elongation", "modulus", "thermalShrinkage"],
+    widthMin: 400,
+    widthMax: 2000,
+    treatments: [...TREATMENT_OPTIONS],
+    phCap: 'NVMM metalized white voided film'
+  },
 
   {
     id: 'nrc',
